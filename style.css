@@ -46,75 +46,28 @@ body {
 }
 
 /* ==========================================================================
-   BATIK HEADER BANNER
+   BATIK HEADER BANNER (banner.jpg)
    ========================================================================== */
 .batik-banner {
-  position: relative;
   width: 100%;
-  min-height: 108px;
-  background:
-    radial-gradient(circle at 18% 35%, rgba(158, 42, 43, 0.85) 0%, transparent 26%),
-    radial-gradient(circle at 78% 60%, rgba(217, 160, 91, 0.82) 0%, transparent 28%),
-    radial-gradient(circle at 50% 20%, rgba(45, 67, 86, 0.92) 0%, transparent 45%),
-    repeating-linear-gradient(
-      45deg,
-      #2B4154 0px,
-      #2B4154 14px,
-      #4A6572 14px,
-      #4A6572 28px,
-      #8E3538 28px,
-      #8E3538 42px,
-      #C9965B 42px,
-      #C9965B 56px
-    );
+  background-color: #2B4154;
   border-bottom: 3px solid #3B3630;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  padding: 16px 20px;
+  line-height: 0;
 }
 
-.batik-pattern-overlay {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
-  background-size: 16px 16px;
-  pointer-events: none;
+.banner-hero-img {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-.banner-inner {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-.brand-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.3rem);
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 2px;
-  color: #FFFFFF;
-  text-shadow:
-    -2px -2px 0 #1A1918,
-     2px -2px 0 #1A1918,
-    -2px  2px 0 #1A1918,
-     2px  2px 0 #1A1918,
-     0px  4px 10px rgba(0, 0, 0, 0.45);
-}
-
-.brand-subtitle {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #FDF8EE;
-  background: rgba(26, 25, 24, 0.65);
-  display: inline-block;
-  padding: 2px 12px;
-  border-radius: 999px;
-  margin-top: 2px;
+@media (max-width: 768px) {
+  .banner-hero-img {
+    max-height: 150px;
+  }
 }
 
 /* ==========================================================================
@@ -768,6 +721,95 @@ body {
 .toast.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ==========================================================================
+   PAGINATION CONTROLS & SLIDE BUBBLES
+   ========================================================================== */
+.pantun-pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pagination-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.slide-bubbles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--card-bg);
+  border: 1px solid rgba(142, 139, 130, 0.35);
+  border-radius: 999px;
+}
+
+.slide-bubble {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background-color: #C9C5BC;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.slide-bubble:hover {
+  background-color: var(--slate-blue-active);
+  transform: scale(1.15);
+}
+
+.slide-bubble.active {
+  width: 26px;
+  background-color: var(--terracotta-active);
+}
+
+.btn-slide-nav {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background-color: var(--card-bg);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-slide-nav:hover:not(:disabled) {
+  background-color: #E6E2D8;
+}
+
+.btn-slide-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-slide-next {
+  background-color: var(--terracotta-active);
+  border-color: var(--terracotta-active);
+  color: #FFFFFF;
+}
+
+.btn-slide-next:hover:not(:disabled) {
+  background-color: #9A4843;
+  border-color: #9A4843;
+}
+
+.slide-counter-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 /* ==========================================================================
