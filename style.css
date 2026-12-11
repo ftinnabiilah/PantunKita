@@ -51,7 +51,7 @@ body {
 .batik-banner {
   width: 100%;
   background-color: #2B4154;
-  border-bottom: 3px solid #3B3630;
+  border-bottom: none;
   overflow: hidden;
   line-height: 0;
 }
