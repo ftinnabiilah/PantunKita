@@ -9,29 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
-<style>
-  .banner-container {
-    width: 100%;             /* Stretches it to use all available width */
-    max-width: 100%;        /* Allows it to use all horizontal space */
-    height: 200px;          /* Shrinks the banner’s height (default is usually ~400px; adjust to 150px if you want it even slimmer!) */
-    margin: 0 auto 24px auto;/* Centers it and adds space below */
-    overflow: hidden;       /* Visual cut off of top/bottom overflow */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow beneath */
-  }
-  
-  .banner-img {
-    width: 100%;            /* Force image to span edge-to-edge */
-    height: 100%;           /* Scale image to fill the 200px container */
-    object-fit: cover;      /* Crops top and bottom instead of squeezing the image */
-    object-position: center;/* Focuses crop on the center to keep text visible */
-    display: block;
-  }
-</style>
 <body>
 
-  <!-- Batik Header Banner (Matches Figures 4, 5, 6) -->
-  <header class="banner-container">
-    <img src="banner.jpg" alt="PantunKita - Warisan Lestari Pantun Melayu" class="banner-img">
+  <!-- Batik Header Banner (Custom banner.jpg) -->
+  <header class="batik-banner">
+    <img
+      src="banner.jpg"
+      alt="PANTUNKITA — Warisan Lestari Pantun Melayu"
+      class="banner-hero-img"
+    />
   </header>
 
   <!-- Navigation Bar (Label A: Cipta, Kegemaran, Tentang) -->
@@ -154,7 +140,7 @@
               </div>
             </div>
 
-            <!-- Keyword Search & Shuffle Controls (FR-03) -->
+            <!-- Keyword Search & Next Slide Controls (FR-03) -->
             <div class="search-controls">
               <input
                 type="text"
@@ -163,15 +149,15 @@
                 placeholder="Cari kata kunci (cth: raya, ilmu, sahabat)..."
                 oninput="handleKeywordSearch()"
               />
-              <button class="btn-shuffle" onclick="shuffleSuggestions()" title="Papar cadangan pantun lain">
-                ↻ Cadangan Lain
+              <button class="btn-shuffle" onclick="nextSlide()" title="Papar slaid pantun seterusnya">
+                Seterusnya ›
               </button>
             </div>
           </div>
 
           <!-- Active Filter Status & NFR-04 Fallback Banner -->
           <div id="filter-status-bar" class="filter-status-bar">
-            <span id="active-filter-text">Menunjukkan pantun: <strong>Hari Perayaan</strong> • <strong>Inspirasi</strong></span>
+            <span id="active-filter-text">Acara: <strong>Hari Perayaan</strong> • Nada: <strong>Inspirasi</strong></span>
             <span id="result-count-text" class="result-count"></span>
           </div>
 
@@ -181,6 +167,9 @@
           <div id="suggestions-grid" class="pantun-grid">
             <!-- Cards injected dynamically by app.js -->
           </div>
+
+          <!-- Slide Pagination & Bubbles -->
+          <div id="pantun-pagination" class="pantun-pagination hidden"></div>
         </section>
 
       </div>
