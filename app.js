@@ -113,6 +113,21 @@ function shuffleSuggestions() {
   renderSuggestions();
 }
 
+function nextSlide() {
+  state.pageOffset += state.cardsPerPage;
+  renderSuggestions();
+}
+
+function prevSlide() {
+  state.pageOffset = Math.max(0, state.pageOffset - state.cardsPerPage);
+  renderSuggestions();
+}
+
+function goToSlide(slideIndex) {
+  state.pageOffset = slideIndex * state.cardsPerPage;
+  renderSuggestions();
+}
+
 /* ==========================================================================
    3. PANTUN MATCHING & SUGGESTION CARDS (FR-03, FR-04, NFR-04)
    ========================================================================== */
@@ -190,15 +205,74 @@ function renderSuggestions() {
   }
 
   // Wrap pagination offset cleanly
-  if (state.pageOffset >= results.length) {
+  if (state.pageOffset >= results.length || state.pageOffset < 0) {
     state.pageOffset = 0;
   }
 
   const visibleSlice = results.slice(state.pageOffset, state.pageOffset + state.cardsPerPage);
 
+  // Numbering runs continuously from 01 to N within the active category
   grid.innerHTML = visibleSlice
-    .map((pantun, index) => createPantunCardHTML(pantun, index + 1))
+    .map((pantun, index) => createPantunCardHTML(pantun, state.pageOffset + index + 1))
     .join("");
+
+  renderPaginationControls(results.length);
+}
+
+function renderPaginationControls(totalItems) {
+  const paginationContainer = document.getElementById("pantun-pagination");
+  if (!paginationContainer) return;
+
+  const totalSlides = Math.ceil(totalItems / state.cardsPerPage);
+  const currentSlide = Math.floor(state.pageOffset / state.cardsPerPage);
+
+  if (totalSlides <= 1) {
+    paginationContainer.innerHTML = "";
+    paginationContainer.classList.add("hidden");
+    return;
+  }
+
+  paginationContainer.classList.remove("hidden");
+
+  let bubblesHTML = "";
+  for (let i = 0; i < totalSlides; i++) {
+    const isActive = i === currentSlide;
+    bubblesHTML += `
+      <button
+        type="button"
+        class="slide-bubble ${isActive ? "active" : ""}"
+        onclick="goToSlide(${i})"
+        aria-label="Slaid ${i + 1} daripada ${totalSlides}"
+        ${isActive ? 'aria-current="page"' : ""}
+      ></button>
+    `;
+  }
+
+  paginationContainer.innerHTML = `
+    <div class="pagination-controls-row">
+      <button
+        type="button"
+        class="btn-slide-nav"
+        onclick="prevSlide()"
+        ${currentSlide === 0 ? "disabled" : ""}
+      >
+        ‹ Sebelum
+      </button>
+
+      <div class="slide-bubbles" role="tablist" aria-label="Navigasi Slaid Pantun">
+        ${bubblesHTML}
+      </div>
+
+      <button
+        type="button"
+        class="btn-slide-nav btn-slide-next"
+        onclick="nextSlide()"
+      >
+        Seterusnya ›
+      </button>
+    </div>
+    <div class="slide-counter-label">Slaid ${currentSlide + 1} daripada ${totalSlides}</div>
+  `;
 }
 
 function createPantunCardHTML(pantun, displayIndex) {
